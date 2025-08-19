@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    
+    <title>Padaria do Bairro</title>
+
+<!-- CSS embutido -->
+<style>
+.container {
+    position: relative;
+    width: 100%;
+    height: 20%;
+}
+
+.form-image2 {
+    position: relative;
+    width: 100%;
+}
+
+.form-image2 img {
+    width: 100%;
+    /*height: auto;*/
+    display: block;
+}
+
+.form-image {
+    position: absolute;
+    top: 10px; /* Ajuste conforme necessário */
+    left: 10px; /* Ajuste conforme necessário */
+    z-index: 1;
+}
+
+.form-image img {
+    width: 50px; /* Mantive seu tamanho original */
+    height: 50px;
+}
+
+.area-menu {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #F5EFE3;
+    flex-direction: row;
+    display: flex;
+    justify-content: flex-start;
+    text-align: right;
+    gap: 10px;
+    padding: 10px;
+}
+
+.form-login {
+    cursor: pointer;
+    color: #fff;
+    height: 20px;
+    padding: 5px 10px;
+    background-color: #cc8239;
+}
+
+
+/* Botões */
+.form-menu button {
+    border: none;
+    background-color: #cc8239;
+    cursor: pointer;
+    color: #fff;
+    gap: 10px;
+    height: 30px;
+    padding: 5px 10px;
+}
+
+.form-menu button:hover {
+    background-color: #6c63ff;
+}
+
+.form-menu button a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #fff;
+}
+
+.form {
+    width: 50%;
+    height: 50%;
+    align-items: center; 
+    background-color: #F5EFE3;
+    padding: 20px;
+    border: 5px solid #cc8239;
+    margin: 5px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+        <main class="container">
+
+         <!--aqui imagem de logo-->        
+            <div class="form-image">
+            <img src="/images/logo/logo.png" alt="Logo da Padaria do Bairro" width="250px" height="250px">
+        </div>
+
+        <!--aqui imagem de capa-->  
+            <div class="form-image2">
+                <img src="/images/logo/capa.jpg" alt="Capa da Padaria do Bairro" width="1340px" height="192px">
+            </div>
+        </main>
+
+        <!--Conteiner de menu de botões-->
+        <section class="area-menu">
+
+        <!--butão de login com select que pessoas pode escolher entre entrar ou criar conta-->
+        <form class="form-login">
+            <select id="login-select" onchange="location = this.value;">
+            <option value="" selected disabled>👤</option>
+            <option value="/links-paginas/entrar-index.html">Entrar</option>
+            <option value="/links-paginas/criar-conta-index.html">Criar Conta</option>
+        </select>
+        </form>
+
+        <!--butões de da caixa de conteiner-->
+        <div class="form-menu" id="login-select" onchange="location = this.value;">
+            <button onclick="window.open('/links-paginas/produto-index.html', '_blank')">Produtos</button>
+            <button onclick="window.open('/links-paginas/atacado-index.html', '_blank')">Atacado</button>
+            <button onclick="window.open('/links-paginas/carrinho-index.html', '_blank')">Carrinho</button>
+            <button onclick="window.open('/links-paginas/contato-index.html', '_blank')">Contato</button>
+            <button onclick="window.open('/links-paginas/avaliacao-index.html', '_blank')">Deixe sua Avaliação</button>
+            <button onclick="window.open('/index.html', '_blank')">Valtar ao Início</button>
+        </div>
+        </section>
+        
+    
+    <!---->
+    <form>
+        <fieldset class="Avaliacao">
+    <legend><h1>Entrar na Conta</h1></legend>
+
+
+    <div class="form">
+            <p>Aqui tem as melhores delícias da cidade para você.</p>
+            <form action="#">
+
+                <!---->
+                <div class="input-group">
+                    <h3>Login</h3>
+
+                    <div class="input-box">
+                        <label for="email">E-mail:</label>
+                        <input id="email" type="email" name="email" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="password">Senha:</label>
+                        <input id="password" type="password" name="password" pattern="\(\d{8}\)" placeholder="Digite sua senha" required>
+                    </div> <br><br>
+                </div>
+
+                <!---->
+                <div class="continue-button">
+                    <button><a href="#">Confirma</a> </button>
+                </div>  <br>
+
+                <!---->
+               <div class="continue-button">
+                    <button><a href="#">Esqueceu a senha</a> </button>
+                </div>                
+            </form>
+        </div>
+    </div>
+        </fieldset>
+    </form>
+
+        
+
+</body>
+</html>

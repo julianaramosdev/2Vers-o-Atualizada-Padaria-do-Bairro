@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+    
+    <title>Padaria do Bairro</title>
+
+<!-- CSS embutido -->
+<style>
+.container {
+    position: relative;
+    width: 100%;
+    height: 20%;
+}
+
+.form-image2 {
+    position: relative;
+    width: 100%;
+}
+
+.form-image2 img {
+    width: 100%;
+    /*height: auto;*/
+    display: block;
+}
+
+.form-image {
+    position: absolute;
+    top: 10px; /* Ajuste conforme necessário */
+    left: 10px; /* Ajuste conforme necessário */
+    z-index: 1;
+}
+
+.form-image img {
+    width: 50px; /* Mantive seu tamanho original */
+    height: 50px;
+}
+
+.area-menu {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #F5EFE3;
+    flex-direction: row;
+    display: flex;
+    justify-content: flex-start;
+    text-align: right;
+    gap: 10px;
+    padding: 10px;
+}
+
+
+.form-login {
+    cursor: pointer;
+    color: #fff;
+    height: 20px;
+    padding: 5px 10px;
+    background-color: #cc8239;
+}
+
+/* Botão "entrar" */
+.form-menu button {
+    border: none;
+    background-color: #cc8239;
+    cursor: pointer;
+    color: #fff;
+    gap: 10px;
+    height: 30px;
+    padding: 5px 10px;
+}
+
+.form-menu button:hover {
+    background-color: #6c63ff;
+}
+
+.form-menu button a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #fff;
+}
+
+.form {
+    width: 50%;
+    height: 50%;
+    align-items: center; 
+    background-color: #F5EFE3;
+    padding: 20px;
+    border: 5px solid #cc8239;
+    margin: 5px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+        <main class="container">
+
+         <!--aqui imagem de logo-->        
+            <div class="form-image">
+            <img src="/images/logo/logo.png" alt="Logo da Padaria do Bairro" width="250px" height="250px">
+        </div>
+
+        <!--aqui imagem de capa-->  
+            <div class="form-image2">
+                <img src="/images/logo/capa.jpg" alt="Capa da Padaria do Bairro" width="1340px" height="192px">
+            </div>
+        </main>
+
+        <!--Conteiner de menu de botões-->
+        <section class="area-menu">
+
+        <!--butão de login com select que pessoas pode escolher entre entrar ou criar conta-->
+        <form class="form-login">
+            <select id="login-select" onchange="location = this.value;">
+            <option value="" selected disabled>👤</option>
+            <option value="/links-paginas/entrar-index.html">Entrar</option>
+            <option value="/links-paginas/criar-conta-index.html">Criar Conta</option>
+        </select>
+        </form>
+
+        <!--butões de da caixa de conteiner-->
+        <div class="form-menu" id="login-select" onchange="location = this.value;">
+            <button onclick="window.open('/links-paginas/produto-index.html', '_blank')">Produtos</button>
+            <button onclick="window.open('/links-paginas/atacado-index.html', '_blank')">Atacado</button>
+            <button onclick="window.open('/links-paginas/carrinho-index.html', '_blank')">Carrinho</button>
+            <button onclick="window.open('/links-paginas/contato-index.html', '_blank')">Contato</button>
+            <button onclick="window.open('/links-paginas/avaliacao-index.html', '_blank')">Deixe sua Avaliação</button>
+            <button onclick="window.open('/index.html', '_blank')">Valtar ao Início</button>
+        </div>
+        </section>
+        
+    
+    <!---->
+    <form>
+        <fieldset class="Avaliacao">
+    <legend><h1>Cadastre-se</h1></legend>
+
+
+    <div class="form">
+            <p>Faça seu cadastro em nossa Padaria para comprar nossos maravilhoros pães.</p>
+            <form action="#">
+
+                <!---->
+                <div class="input-group">
+                    <h3>Informações Pessoais</h3>
+                    <div class="input-box">
+                        <label for="firstname">Primeiro Nome:</label>
+                        <input id="firstname" type="text" name="firstname" placeholder="Digite seu primeiro nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="lastname">Sobrenome:</label>
+                        <input id="lastname" type="text" name="lastname" placeholder="Digite seu sobrenome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="nascimento">Data de Nascimento:</label>
+                        <input type="date" id="nascimento" name="nascimento" required>
+                    </div>                    
+
+                    <div class="input-box">
+                        <label for="email">E-mail:</label>
+                        <input id="email" type="email" name="email" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="number">Celular:</label>
+                        <input id="number" type="tel" name="number" minlength="14" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" placeholder="(xx) xxxx-xxxx" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="password">Senha:</label>
+                        <input id="password" type="password" name="password" pattern="\(\d{8}\)" placeholder="Digite sua senha" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="confirmPassword">Confirme sua Senha:</label>
+                        <input id="confirmPassword" type="password" name="confirmPassword" pattern="\(\d{8}\)" placeholder="Digite sua senha novamente" required>
+                    </div>
+                </div>
+
+                <!---->
+                <div class="input-group">
+                    <h3>Endereço</h3>
+                    <div class="input-box">
+                        <label for="firstname">Estado:</label>
+                        <input id="firstname" type="text" name="firstname" placeholder="Digite seu primeiro nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="firstname">Cidade:</label>
+                        <input id="firstname" type="text" name="firstname" placeholder="Digite seu primeiro nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="firstname">Rua/ Avenida:</label>
+                        <input id="firstname" type="text" name="firstname" placeholder="Digite seu primeiro nome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="lastname">Número:</label>
+                        <input id="number" type="tel" name="number" placeholder="Digite seu sobrenome" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label for="number">CEP:</label>
+                        <input id="cep" type="text" name="cep" minlength="9" maxlength="9" inputmode="numeric" pattern="\d{6}- \d{-} -\d{3}" placeholder="00000-000" required>
+                    </div>
+                </div>
+
+                <!---->
+                <div class="gender-inputs">
+                    <div class="gender-title">
+                        <h3>Gênero</h3>
+                    </div>
+
+                    <div class="gender-group">
+                        <div class="gender-input">
+                            <input id="female" type="radio" name="gender">
+                            <label for="female">Feminino</label>
+                        </div>
+
+                        <div class="gender-input">
+                            <input id="male" type="radio" name="gender">
+                            <label for="male">Masculino</label>
+                        </div>
+
+                        <div class="gender-input">
+                            <input id="others" type="radio" name="gender">
+                            <label for="others">Outros</label>
+                        </div>
+
+                        <div class="gender-input">
+                            <input id="none" type="radio" name="gender">
+                            <label for="none">Prefiro não dizer</label>
+                        </div>
+                        
+                        <div class="termo-uso">
+                            <h3>Termos de Uso</h3>
+                            <input type="checkbox" id="termos" name="aceita_termos" required>
+                            <label for="termos">👍 Eu aceito os termos de uso</label> <br>
+                            <input type="checkbox" id="termos" name="aceito_promocao" required>
+                            <label for="termos">📩 Aceito receber promoções via e-mail</label>
+                        </div>
+
+                    </div>
+                </div>
+
+                <br>
+                <div class="continue-button">
+                    <button><a href="#">Confirma</a> </button>
+                </div>
+            </form>
+        </div>
+    </div>
+        </fieldset>
+    </form>
+
+        
+
+</body>
+</html>

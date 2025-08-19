@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Padaria do Bairro</title>
+    
+    <style>
+        .container {
+            position: relative;
+            width: 100%;
+            height: 20%;
+        }
+
+        .form-image2 {
+            position: relative;
+            width: 100%;
+        }
+
+        .form-image2 img {
+            width: 100%;
+            display: block;
+        }
+
+        .form-image {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+        }
+
+        .form-image img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .area-menu {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #F5EFE3;
+            flex-direction: row;
+            display: flex;
+            justify-content: flex-start;
+            text-align: right;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .form-login {
+            cursor: pointer;
+            color: #fff;
+            height: 20px;
+            padding: 5px 10px;
+            background-color: #cc8239;
+        }
+
+        /* Botões */
+        .form-menu button {
+            border: none;
+            background-color: #cc8239;
+            cursor: pointer;
+            color: #fff;
+            gap: 10px;
+            height: 30px;
+            padding: 5px 10px;
+        }
+
+        .form-menu button:hover {
+            background-color: #6c63ff;
+        }
+
+        .form-menu button a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* Container de produtos */
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        /* Card de produto */
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .size-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .size-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .size-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .size-circle {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .size-circle.selected {
+            border-color: #4CAF50;
+        }
+        
+        .size-circle.selected::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+        }
+        
+        .size-price {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .divider {
+            border-top: 1px solid #eee;
+            margin: 15px 0;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .quantity-value {
+            margin: 0 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .add-button {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .add-button:hover {
+            background-color: #3e8e41;
+        }
+
+        .comprar-button {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #2E7D32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .comprar-button:hover {
+            background-color: #1B5E20;
+        }
+        
+        .price-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .price-label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .price-value {
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .total-price {
+            font-weight: bold;
+            font-size: 20px;
+            color: #4CAF50;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <!--aqui imagem de logo-->        
+        <div class="form-image">
+            <img src="/images/logo/logo.png" alt="Logo da Padaria do Bairro" width="250px" height="250px">
+        </div>
+
+        <!--aqui imagem de capa-->  
+        <div class="form-image2">
+            <img src="/images/logo/capa.jpg" alt="Capa da Padaria do Bairro" width="1340px" height="192px">
+        </div>
+    </main>
+
+    <!--Container de menu de botões-->
+    <section class="area-menu">
+        <!--botão de login com select que pessoas pode escolher entre entrar ou criar conta-->
+        <form class="form-login">
+            <select id="login-select" onchange="location = this.value;">
+                <option value="" selected disabled>👤</option>
+                <option value="/links-paginas/entrar-index.html">Entrar</option>
+                <option value="/links-paginas/criar-conta-index.html">Criar Conta</option>
+            </select>
+        </form>
+
+        <!--botões da caixa de container-->
+        <div class="form-menu">
+            <button onclick="window.open('/links-paginas/produto-index.html', '_blank')">Produtos</button>
+            <button onclick="window.open('/links-paginas/atacado-index.html', '_blank')">Atacado</button>
+            <button onclick="window.open('/links-paginas/carrinho-index.html', '_blank')">Carrinho</button>
+            <button onclick="window.open('/links-paginas/contato-index.html', '_blank')">Contato</button>
+            <button onclick="window.open('/links-paginas/avaliacao-index.html', '_blank')">Deixe sua Avaliação</button>
+            <button onclick="window.open('/index.html', '_blank')">Voltar ao Início</button>
+        </div>
+    </section>
+
+    <h1>Preço por uma unidade de cada produto</h1>
+
+    <!--Container de produtos-->
+    <div class="products-container">
+        <!--Card 1 - Torta de Frango-->
+        <div class="card">
+            <h2>🥧 Torta de Frango</h2> 
+            <img src="/images/produtos/torta-frango.jpeg" alt="Torta de Frango" style="width: 100%; height: auto; border-radius: 10px;">
+            <div class="title">Selecione o tamanho</div>
+            
+            <div class="size-option" data-size="pequeno" data-price="35.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Pequeno ≅500g</span>
+                </div>
+                <span class="size-price">R$ 35,00</span>
+            </div>
+            
+            <div class="size-option" data-size="medio" data-price="65.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Médio ≅ 1kl</span>
+                </div>
+                <span class="size-price">R$ 65,00</span>
+            </div>
+            
+            <div class="size-option" data-size="grande" data-price="120.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Grande ≅ 2kl</span>
+                </div>
+                <span class="size-price">R$ 120,00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="quantity-control">
+                <div class="quantity-btn minus-btn">-</div>
+                <div class="quantity-value">1</div>
+                <div class="quantity-btn plus-btn">+</div>
+            </div>
+            
+            <div class="price-container">
+                <span class="price-label">Preço unitário:</span>
+                <span class="price-value">R$ <span class="unit-price">0,00</span></span>
+            </div>
+            
+            <div class="total-price">
+                <span>Total: R$ <span class="total-value">0,00</span></span>
+            </div>
+            
+            <div class="success-message">
+                Compra finalizada com sucesso!
+            </div>
+            
+            <button class="add-button">Adicionar ao carrinho</button>
+            <button class="comprar-button">Finalizar compra</button>
+        </div>
+
+        <!--Card 2 - Bolo de Chocolate-->
+        <div class="card">
+            <h2>🍰 Bolo Cobert. Chocolate</h2> 
+            <img src="/images/produtos/1bolo-chocolate.jpeg" alt="Bolo de Chocolate" style="width: 100%; height: auto; border-radius: 10px;">
+            <div class="title">Selecione o tamanho</div>
+            
+            <div class="size-option" data-size="pequeno" data-price="45.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Pequeno ≅ 500g</span>
+                </div>
+                <span class="size-price">R$ 45,00</span>
+            </div>
+            
+            <div class="size-option" data-size="medio" data-price="90.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Médio ≅ 1kl</span>
+                </div>
+                <span class="size-price">R$ 90,00</span>
+            </div>
+            
+            <div class="size-option" data-size="grande" data-price="180.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Grande ≅ 2kl</span>
+                </div>
+                <span class="size-price">R$ 180,00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="quantity-control">
+                <div class="quantity-btn minus-btn">-</div>
+                <div class="quantity-value">1</div>
+                <div class="quantity-btn plus-btn">+</div>
+            </div>
+            
+            <div class="price-container">
+                <span class="price-label">Preço unitário:</span>
+                <span class="price-value">R$ <span class="unit-price">0,00</span></span>
+            </div>
+            
+            <div class="total-price">
+                <span>Total: R$ <span class="total-value">0,00</span></span>
+            </div>
+            
+            <div class="success-message">
+                Compra finalizada com sucesso!
+            </div>
+            
+            <button class="add-button">Adicionar ao carrinho</button>
+            <button class="comprar-button">Finalizar compra</button>
+        </div>
+
+        <!--Card 3 - Croissant-->
+        <div class="card">
+            <h2>🥐 Croissant</h2> 
+            <img src="/images/produtos/1croissant.jpeg" alt="Croissant" style="width: 100%; height: auto; border-radius: 10px;">
+            <div class="title">Selecione o tamanho</div>
+            
+            <div class="size-option" data-size="pequeno" data-price="3.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Tradicional</span>
+                </div>
+                <span class="size-price">R$ 3,00</span>
+            </div>
+            
+            <div class="size-option" data-size="medio" data-price="8.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Recheado com Chocolate</span>
+                </div>
+                <span class="size-price">R$ 8,00</span>
+            </div>
+            
+            <div class="size-option" data-size="grande" data-price="8.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Recheado Presunto e Qeijo</span>
+                </div>
+                <span class="size-price">R$ 8,00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="quantity-control">
+                <div class="quantity-btn minus-btn">-</div>
+                <div class="quantity-value">1</div>
+                <div class="quantity-btn plus-btn">+</div>
+            </div>
+            
+            <div class="price-container">
+                <span class="price-label">Preço unitário:</span>
+                <span class="price-value">R$ <span class="unit-price">0,00</span></span>
+            </div>
+            
+            <div class="total-price">
+                <span>Total: R$ <span class="total-value">0,00</span></span>
+            </div>
+            
+            <div class="success-message">
+                Compra finalizada com sucesso!
+            </div>
+            
+            <button class="add-button">Adicionar ao carrinho</button>
+            <button class="comprar-button">Finalizar compra</button>
+        </div>
+
+        <!--Card 4 - Pão Francês-->
+        <div class="card">
+            <h2>🥖 Pão Francês</h2> 
+            <img src="/images/produtos/1pao-frances.jpeg" alt="Pão Francês" style="width: 100%; height: auto; border-radius: 10px;">
+            <div class="title">Selecione o tamanho</div>
+            
+            <div class="size-option" data-size="pequeno" data-price="0.75">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Pequeno ≅50g</span>
+                </div>
+                <span class="size-price">R$ 0,75</span>
+            </div>
+            
+            <div class="size-option" data-size="medio" data-price="1.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Médio ≅100g</span>
+                </div>
+                <span class="size-price">R$ 1,00</span>
+            </div>
+            
+            <div class="size-option" data-size="grande" data-price="2.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Grande ≅200g</span>
+                </div>
+                <span class="size-price">R$ 2,00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="quantity-control">
+                <div class="quantity-btn minus-btn">-</div>
+                <div class="quantity-value">1</div>
+                <div class="quantity-btn plus-btn">+</div>
+            </div>
+            
+            <div class="price-container">
+                <span class="price-label">Preço unitário:</span>
+                <span class="price-value">R$ <span class="unit-price">0,00</span></span>
+            </div>
+            
+            <div class="total-price">
+                <span>Total: R$ <span class="total-value">0,00</span></span>
+            </div>
+            
+            <div class="success-message">
+                Compra finalizada com sucesso!
+            </div>
+            
+            <button class="add-button">Adicionar ao carrinho</button>
+            <button class="comprar-button">Finalizar compra</button>
+        </div>
+
+        <!--Card 5 - Rosquinha-->
+        <div class="card">
+            <h2>🥯 Rosquinha</h2> 
+            <img src="/images/produtos/1rosquinha.jpeg" alt="Rosquinha" style="width: 100%; height: auto; border-radius: 10px;">
+            <div class="title">Selecione o tamanho</div>
+            
+            <div class="size-option" data-size="pequeno" data-price="2.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Pequeno ≅80g</span>
+                </div>
+                <span class="size-price">R$ 2,00</span>
+            </div>
+            
+            <div class="size-option" data-size="medio" data-price="4.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Médio ≅150g</span>
+                </div>
+                <span class="size-price">R$ 4,00</span>
+            </div>
+            
+            <div class="size-option" data-size="grande" data-price="7.00">
+                <div class="size-info">
+                    <div class="size-circle"></div>
+                    <span>Grande ≅250g</span>
+                </div>
+                <span class="size-price">R$ 7,00</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="quantity-control">
+                <div class="quantity-btn minus-btn">-</div>
+                <div class="quantity-value">1</div>
+                <div class="quantity-btn plus-btn">+</div>
+            </div>
+            
+            <div class="price-container">
+                <span class="price-label">Preço unitário:</span>
+                <span class="price-value">R$ <span class="unit-price">0,00</span></span>
+            </div>
+            
+            <div class="total-price">
+                <span>Total: R$ <span class="total-value">0,00</span></span>
+            </div>
+            
+            <div class="success-message">
+                Compra finalizada com sucesso!
+            </div>
+            
+            <button class="add-button">Adicionar ao carrinho</button>
+            <button class="comprar-button">Finalizar compra</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleciona todos os cards de produto
+            const cards = document.querySelectorAll('.card');
+            
+            // Para cada card, adiciona os eventos necessários
+            cards.forEach(card => {
+                const sizeOptions = card.querySelectorAll('.size-option');
+                const minusBtn = card.querySelector('.minus-btn');
+                const plusBtn = card.querySelector('.plus-btn');
+                const quantityValue = card.querySelector('.quantity-value');
+                const unitPriceElement = card.querySelector('.unit-price');
+                const totalPriceElement = card.querySelector('.total-price');
+                const totalValueElement = card.querySelector('.total-value');
+                const addButton = card.querySelector('.add-button');
+                const comprarButton = card.querySelector('.comprar-button');
+                const successMessage = card.querySelector('.success-message');
+                
+                let selectedSize = null;
+                let quantity = 1;
+                let unitPrice = 0;
+                
+                // Selecionar tamanho
+                sizeOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // Remove seleção de todos
+                        sizeOptions.forEach(opt => {
+                            opt.querySelector('.size-circle').classList.remove('selected');
+                        });
+                        
+                        // Adiciona seleção ao clicado
+                        this.querySelector('.size-circle').classList.add('selected');
+                        selectedSize = this.getAttribute('data-size');
+                        unitPrice = parseFloat(this.getAttribute('data-price'));
+                        
+                        // Atualiza preços
+                        updatePrices();
+                        hideSuccessMessage();
+                    });
+                });
+                
+                // Controle de quantidade
+                minusBtn.addEventListener('click', function() {
+                    if (quantity > 1) {
+                        quantity--;
+                        quantityValue.textContent = quantity;
+                        updatePrices();
+                        hideSuccessMessage();
+                    }
+                });
+                
+                plusBtn.addEventListener('click', function() {
+                    quantity++;
+                    quantityValue.textContent = quantity;
+                    updatePrices();
+                    hideSuccessMessage();
+                });
+                
+                // Atualizar preços
+                function updatePrices() {
+                    if (selectedSize) {
+                        const total = unitPrice * quantity;
+                        
+                        // Formata os valores para exibição
+                        unitPriceElement.textContent = unitPrice.toFixed(2).replace('.', ',');
+                        totalValueElement.textContent = total.toFixed(2).replace('.', ',');
+                        
+                        // Mostra o preço total
+                        totalPriceElement.style.display = 'block';
+                    }
+                }
+                
+                // Mostrar mensagem de sucesso
+                function showSuccessMessage() {
+                    successMessage.style.display = 'block';
+                    setTimeout(hideSuccessMessage, 3000);
+                }
+                
+                // Esconder mensagem de sucesso
+                function hideSuccessMessage() {
+                    successMessage.style.display = 'none';
+                }
+                
+                // Resetar seleção
+                function resetSelection() {
+                    // Remove seleção de tamanhos
+                    sizeOptions.forEach(opt => {
+                        opt.querySelector('.size-circle').classList.remove('selected');
+                    });
+                    
+                    // Reseta quantidade
+                    quantity = 1;
+                    quantityValue.textContent = quantity;
+                    
+                    // Reseta preços
+                    selectedSize = null;
+                    unitPrice = 0;
+                    unitPriceElement.textContent = '0,00';
+                    totalValueElement.textContent = '0,00';
+                    totalPriceElement.style.display = 'none';
+                }
+                
+                // Botões de ação
+                addButton.addEventListener('click', function() {
+                    if (!selectedSize) {
+                        alert('Por favor, selecione um tamanho antes de adicionar ao carrinho.');
+                        return;
+                    }
+                    alert(`Adicionado ao carrinho: ${quantity} item(s) tamanho ${selectedSize} - Total: R$ ${(unitPrice * quantity).toFixed(2).replace('.', ',')}`);
+                });
+                
+                comprarButton.addEventListener('click', function() {
+                    if (!selectedSize) {
+                        alert('Por favor, selecione um tamanho antes de finalizar a compra.');
+                        return;
+                    }
+                    
+                    // Mostra mensagem de sucesso
+                    showSuccessMessage();
+                    
+                    // Exibe alerta com os dados da compra
+                    alert(`Compra finalizada: ${quantity} item(s) tamanho ${selectedSize} - Total: R$ ${(unitPrice * quantity).toFixed(2).replace('.', ',')}`);
+                    
+                    // Reseta a seleção
+                    resetSelection();
+                });
+                
+                // Seleciona o primeiro tamanho por padrão
+                if (sizeOptions.length > 0) {
+                    sizeOptions[0].click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

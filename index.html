@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Padaria do Bairro</title>
+</head>
+
+<body>
+        <main class="container">
+         <!--aqui imagem de logo-->        
+            <div class="form-image">
+            <img src="images/logo/logo.png" alt="Logo da Padaria do Bairro" width="250" height="250">
+        </div>
+
+        <!--aqui imagem de capa-->  
+            <div class="form-image2">
+                <img src="images/logo/capa.jpg" alt="Capa da Padaria do Bairro" width="1340" height="192">
+            </div>
+        </main>
+
+
+        <!--Conteiner de menu de botões-->
+        <section class="area-menu">
+        <!--butão de login com select que pessoas pode escolher entre entrar ou criar conta-->
+        <form class="form-login">
+            <select id="login-select" onchange="location = this.value;">
+            <option value="" selected disabled>👤</option>
+            <option value="links-paginas/entrar-index.html">Entrar</option>
+            <option value="links-paginas/criar-conta-index.html">Criar Conta</option>
+        </select>
+        </form>
+        <!--butões de da caixa de conteiner-->
+        <form id="form-menu" onchange="location = this.value;">
+            <button onclick="window.open('/links-paginas/produto-index.html', '_blank')">Produtos</button>
+            <button onclick="window.open('/links-paginas/atacado-index.html', '_blank')">Atacado</button>
+            <button onclick="window.open('/links-paginas/carrinho-index.html', '_blank')">Carrinho</button>
+            <button onclick="window.open('/links-paginas/contato-index.html', '_blank')">Contato</button>
+            <button onclick="window.open('/links-paginas/avaliacao-index.html', '_blank')">Deixe sua Avaliação</button>
+            <button onclick="window.open('/index.html', '_blank')">Voltar ao Início</button>
+        </form> 
+    </section>
+
+        <div class="area-video-texto">
+        <!--aqui o arquivo vídeo-->  
+        <div class="video">
+            <video id="bg-video" autoplay muted loop playsinline>
+                <source src="videos/pão-saindo-forno.mp4" type="video/mp4">
+            </video>
+        </div>
+        
+        <div class="form-header">
+            <div class="title">
+                <article>
+                <h1>Padaria do Bairro, Itapetininga-SP</h1>
+                <p>Pães Fresquinhos desde 1995</p>
+                </article>
+                <br>
+                
+                <article class="historia">
+                    <h2>Nossa História</h2>
+                    <p>Fundada em 1995 na cidade de Itapetininga, a Padaria do Bairro começou como um pequeno empreendimento familiar, dedicado a produzir pães artesanais com receitas tradicionais.
+                    <br>Graças à confiança e carinho de nossos clientes, crescemos e hoje orgulhosamente operamos 3 filiais, mantendo sempre o mesmo compromisso com qualidade e sabor inigualável.</p>
+                </article>
+                
+                <article class="missao">
+                    <h2>Missão</h2>
+                    <p>Oferecer produtos frescos e de alta qualidade, preservando a tradição da panificação artesanal, enquanto criamos experiências memoráveis para nossos clientes.</p>
+                </article>
+                
+                <article class="valores">
+                    <h2>Valores</h2>
+                    <ul>
+                        <li><strong>Qualidade acima de tudo: </strong>Ingredientes selecionados e processos artesanais.</li>
+                        <li><strong>Tradição com inovação: </strong>Respeito às receitas clássicas, aliado a novas tendências.</li>
+                        <li><strong>Atendimento acolhedor: </strong>Tratar cada cliente como parte da família.</li>
+                        <li><strong>Compromisso com a comunidade: </strong>Apoio aos produtores locais e crescimento sustentável.</li>
+                    </ul>
+                </article>
+                <article class="diferencial">
+                    <h2>Diferenciais</h2>
+                    <ul>
+                        <li>✔ Pães assados diariamente</li>
+                        <li>✔ Preços acessíveis e descontos em grandes quantidades</li>
+                        <li>✔ Ambiente familiar e atendimento personalizado</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
